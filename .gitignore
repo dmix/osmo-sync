@@ -1,0 +1,5 @@
+osmo-sync.toml
+*.log
+*.log.*
+com.dmix.osmo-sync.plist
+/target

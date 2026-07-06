@@ -1,0 +1,43 @@
+# ─── osmo-sync configuration ────────────────────────────────────────────────
+# Copy this file to `osmo-sync.toml` and adjust. `osmo-sync.toml` is git-ignored.
+
+# Where synced videos land. A leading `~` expands to your home directory.
+dest_dir = "~/Movies/OsmoAction"
+
+# Glob (matched against the volume NAME under /Volumes) used to find the camera.
+# Handles variation like "OsmoAction", "OsmoAction 1", "OsmoAction-2", etc.
+# If nothing matches, osmo-sync falls back to auto-detecting any mounted volume
+# whose source_subdir contains DJI_*.MP4 files.
+volume_glob = "OsmoAction*"
+
+# Subdirectory on the card to pull from.
+source_subdir = "DCIM"
+
+# Optional: force a specific source folder and skip volume auto-detection.
+# Leave commented for normal camera auto-detect. Useful for testing or for
+# re-importing from an already-offloaded folder.
+# source_dir = "/Volumes/OsmoAction/DCIM"
+
+# File extensions to sync (case-insensitive). Array form.
+# "MP4" = full video. Add "JPG" for photos, "LRF" for DJI low-res proxies.
+extensions = ["MP4"]
+
+# true  = copy every file into dest_dir directly (all videos in one folder)
+# false = preserve the DCIM/DJI_001/... folder structure under dest_dir
+flatten = true
+
+# DANGER: delete files from the card after a verified successful copy.
+# Leave false unless you really want the card wiped on every sync.
+delete_after_sync = false
+
+# When deleting, require a blake3 content-hash match (not just size) before
+# removing the source from the card. Only relevant if delete_after_sync = true.
+verify_before_delete = true
+
+# Desktop notification when a sync starts/finishes.
+notify = true
+
+# Log file. Rotated daily; dated files accumulate next to it. Relative paths
+# resolve against the launchd WorkingDirectory (the project dir); `~` expands
+# to your home directory.
+log_file = "osmo-sync.log"
