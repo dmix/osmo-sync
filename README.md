@@ -4,7 +4,7 @@ Auto-copies videos off a DJI Osmo Action card into a local folder whenever you
 plug the camera in. Event-driven via `launchd` — no background process, no
 polling. A single static Rust binary that runs and exits.
 
-## How it works
+## Autosync DJI Action camera videos when mounted to mac 
 
 A `launchd` LaunchAgent watches `/Volumes`. macOS fires it whenever anything
 mounts or unmounts. The job runs the `osmo-sync` binary, which:
